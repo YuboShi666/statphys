@@ -1,0 +1,27 @@
+# Classical noise in open systems
+
+[Atlas](README.md) · [Searchable CSV](catalog.csv) · [Bibliography](sources.md)
+
+The last column names a public API, a worked example or a literature entry. Follow the author and year for a representative source.
+
+| Method or model | When to use it | Assumption or diagnostic | Source | Strategy | StatPhys |
+|---|---|---|---|---|---|
+| **Random telegraph noise (RTN)** | A frequency or field that jumps between two values | For symmetric switching at rate r the correlation decays at 2r. | [Machlup 1954](https://doi.org/10.1063/1.1721637) | Core | `telegraph_noise` |
+| **Kubo–Anderson exchange model** | Random frequency modulation and line narrowing | Distinguish slow, split lines from rapid motional narrowing. | [Anderson 1954](https://doi.org/10.1143/jpsj.9.316) | Core | `phase_factor` |
+| **Stochastic Liouville equation, classical form** | Evolve a classical phase-space density jointly with a Markov environment | Track conditional densities for each environment state and sum their masses. | [Kubo 1963](https://doi.org/10.1063/1.1703941) | Core | Literature |
+| **Cumulant expansion of random phase** | Obtain a characteristic function of integrated classical noise | Second order is exact for Gaussian noise. Test higher cumulants for fluctuators. | [Kubo 1969](https://doi.org/10.1002/9780470143605.ch6) | Core | [Example](../../examples/classical_noise.py) |
+| **Exponentially correlated Gaussian noise** | A stationary colored driver with one correlation time | Draw the initial value from the stationary distribution to avoid startup transients. | [Fox 1988](https://doi.org/10.1103/physreva.38.5938) | Core | `ornstein_uhlenbeck` `ou_noise` |
+| **Circulant Gaussian process simulation** | Synthesize a stationary trace with prescribed covariance | The finite embedded spectrum must be nonnegative. | [Wood 1994](https://doi.org/10.2307/1390903) | External | `GaussianNoise` `gaussian_noise` |
+| **Ensemble of two-state fluctuators** | Approximate 1/f noise over a finite frequency band | Give both switching-rate cutoffs and check non-Gaussian effects for a few dominant sources. | [Paladino 2014](https://doi.org/10.1103/revmodphys.86.361) | Core | `fluctuator_bath` |
+| **Quasistatic disorder averaging** | Slow frequency offsets across repeated measurements | Check that the bath changes negligibly within one observation interval. | [Cywiński 2008](https://doi.org/10.1103/physrevb.77.174509) | Core | Literature |
+| **Classical filter-function spectroscopy** | Infer a noise spectrum from the variance of a weighted random phase | State one- or two-sided PSD and frequency units. A finite-duration filter has bandwidth. | [Szańkowski 2017](https://doi.org/10.1088/1361-648x/aa7648) | Core | Literature |
+| **Polyspectral noise analysis** | Detect non-Gaussian temporal structure beyond a power spectrum | Match cumulant order to signal symmetry and estimate finite-record uncertainty. | [Norris 2016](https://doi.org/10.1103/physrevlett.116.150503) | Core | Literature |
+| **Mori projection** | Separate resolved observables from fluctuating forces | The memory kernel depends on the selected observables and projection. | [Mori 1965](https://doi.org/10.1143/ptp.33.423) | Theory | Literature |
+| **Generalized Langevin equation (GLE)** | Delayed friction and thermal colored noise | Match thermal noise to the memory kernel. Refine the grid for direct convolution. | [Zwanzig 1973](https://doi.org/10.1007/bf01008729) | Core | `generalized` `prony_gle` `solve_gle` `fractional_gle` |
+| **Prony-series Markov embedding** | Replace a sum of exponential memories by auxiliary modes | Check kernel fit, covariance initialization and stability of every mode. | [Baczewski 2013](https://doi.org/10.1063/1.4815917) | Core | `prony_gle` |
+| **Colored-noise thermostat** | Tune classical sampling of modes with separated timescales | Check invariant covariances. The built-in thermostat uses a scalar equilibrium kernel. | [Ceriotti 2009](https://doi.org/10.1103/physrevlett.102.020601) | Core | `prony_gle` `solve_gle` |
+| **Unified colored-noise approximation (UCNA)** | Eliminate a fast correlated driver approximately | Check against the full two-variable model and watch for singular effective friction. | [Jung 1987](https://doi.org/10.1103/physreva.35.4464) | Core | Literature |
+| **Pauli rate equation for populations** | Evolve diagonal populations once a closed classical rate equation is justified | Supply nonnegative transition rates. Coherent amplitudes and quantum rate derivation are outside scope. | [Vacchini 2024](https://doi.org/10.1007/978-3-031-58218-9_6) | Core | `master_equation` |
+| **Full counting statistics (FCS) of a jump process** | Measure transferred counts through a selected edge | Tilt counted off-diagonal entries and keep escape terms unchanged. Test the zero-field limit. | [Bagrets 2003](https://doi.org/10.1103/physrevb.67.085316) | Core | `edge_characteristic` `jump_scgf` `current_statistics` |
+| **Waiting-time distribution between observed jumps** | Detect correlations in a partially observed current | Allow hidden jumps during the no-count interval and check renewal assumptions. | [Brandes 2008](https://doi.org/10.1002/andp.20085200707) | Core | Literature |
+| **Classical-noise validity test** | Assess when classical fluctuations can mimic dephasing | An external random field alone cannot generally reproduce spontaneous emission or quantum back-action. | [Gu 2019](https://doi.org/10.1063/1.5099499) | Theory | Literature |

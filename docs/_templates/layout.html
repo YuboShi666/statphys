@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="{{ 'zh-CN' if zh else 'en' }}" data-content_root="{{ content_root }}" data-page="{{ pagename }}">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="{{ developers|e }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if home %}{{ label("Documentation|使用文档") }}{% else %}{{ title|striptags|e }}{% endif %} · StatPhys {{ release }}</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ favicon_url }}">
+<link rel="preload" as="font" crossorigin type="font/woff2" href="{{ pathto('_static/fonts/inter.woff2',1) }}">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sp-theme')||'light'}catch(e){}</script>
+{% for css in css_files if css.filename != "_static/basic.css" %}{{ css_tag(css) }}{% endfor %}
+{% block scripts %}{% for js in script_files %}{{ js_tag(js) }}{% endfor %}{% endblock %}
+{% block extrahead %}{% endblock %}
+</head>
+{% set guide=lang+'/' %}
+{% set help_title=guide_help|default('Build the docs|构建文档') %}
+{% set linkplot='generated/'+guide+'plot-' %}
+{% set start='zh/index' if zh else 'index' %}
+{% set mirror='zh/glauber' if zh else 'applications/glauber' %}
+{% set paper='zh/applications' if zh else 'applications/index' %}
+{% set nav=[('guide','User guide|使用指南',guide+'quickstart'), ('examples','Examples|示例',guide+'recipes'), ('api','API reference|API 参考','api/index'), ('papers','Applications|论文应用',paper), ('atlas','Methods|方法库','atlas')] %}
+{% set guide_links=[('Installation|安装与验证','install'),('Quickstart|快速入门','quickstart'),('Build a time loop|自定义时间循环','components'),('Choose a solver|选择求解器','choose'),('Large systems|多自由度模拟','scaling')] %}
+{% macro byline() -%}
+<span class="byline"><span>{{ label('Developed by|由') }} <a href="{{ pathto('licensing') }}" rel="author">{{ developers|e }}</a>{% if zh %} 开发，{% endif %}</span> <span>{% if not zh %}with {% endif %}<a href="https://openai.com/codex/">OpenAI Codex</a>{% if zh %} 协助{% endif %}</span></span>
+{%- endmacro %}
+{% macro icon(k) %}<svg class="icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" aria-hidden="true" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+{% if k=='search' %}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+{% elif k=='menu' %}<path d="M3 5h18M3 12h18M3 19h18"/>
+{% elif k=='moon' %}<path d="M21 14a9.5 9.5 0 0 1-11-11A9.4 9.4 0 1 0 21 14Z"/>
+{% elif k=='sun' %}<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+{% elif k=='globe' %}<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+{% elif k=='book' %}<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+{% elif k=='shell' %}<path d="m5 6 5 6-5 6m8-1h6"/>
+{% elif k=='github' %}<path d="M9 21v-3q0-1 .5-1.7C6 16 3.8 14.4 3.8 11a5 5 0 0 1 1.4-3.6c-.4-1.6 0-3 .2-3.4 1.6 0 3 1 3.7 1.4a14 14 0 0 1 5.8 0C16 4.7 17.6 4 18.6 4c.3.6.6 2 .2 3.4a5 5 0 0 1 1.4 3.6c0 3.4-2.2 5-5.7 5.3.5.6.5 1.5.5 2V21M9 19c-4 1-4-2-6-2"/>
+{% elif k=='list' %}<path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/>
+{% elif k=='code' %}<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+{% elif k=='grid' %}<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>
+{% else %}<path d="M6 6l12 12M6 18 18 6"/>{% endif %}
+</svg>{% endmacro %}
+{% macro item(key,text) %}<a href="{{ pathto(key) }}" {% if key==pagename %}aria-current="page"{% endif %}>{{ text }}</a>{% endmacro %}
+{% macro mainnav() %}{% for section,text,key in nav %}<a href="{{ pathto(key) }}" {% if area==section and not home %}aria-current="true"{% endif %}>{{ label(text) }}</a>{% endfor %}{% endmacro %}
+{% macro brand() %}<a class="brand" href="{{ pathto(start) }}"><img src="{{ pathto('_static/mark.svg',1) }}" width="40" height="38" alt="">StatPhys</a>{% endmacro %}
+{% macro side() %}
+{% if area=='api' %}
+<strong>API reference</strong>
+{{ item('api/index','All functions and classes') }}
+{% for group in groups %}
+<a href="{{ '' if pagename=='api/index' else pathto('api/index') }}#{{ slug(group) }}" {% if pagename in api and api[pagename].group==group %}class="current-group"{% endif %}>{{ group }}</a>
+{% endfor %}
+{% elif area=='examples' %}
+<strong>{{ label('Examples|示例') }}</strong>
+{{ item(guide+'recipes',label('All examples|全部示例')) }}
+{{ item(guide+'sources',label('Code & sources|代码与出处')) }}
+{% for topic, heading in topics.items() %}
+{% set members = showcase|selectattr('topic','equalto',topic)|list %}
+<details class="topic-section"{% if pagename in members|map(attribute='page') %} open{% endif %}>
+<summary>{{ label(heading) }}</summary>
+{% for c in members %}
+{{ item(c.page,label(c.title)+(' (EN)' if zh and c.english else '')) }}
+{% endfor %}
+</details>
+{% endfor %}
+{% elif area=='papers' %}
+<strong>{{ label('Research applications|论文应用') }}</strong>{{ item(paper,label('Overview|概览')) }}
+{{ item(mirror,label('Constrained Monte Carlo|约束蒙特卡洛')) }}
+{% for key,txt in [('howse','Active colloids|自驱动胶体'),('wolff','Critical Ising model|临界伊辛模型'),('barato','Molecular motors|分子马达'),('baoab','Thermal sampling|热平衡采样')] %}
+{{ item('applications/'+key,label(txt)) }}{% endfor %}
+{% elif area=='atlas' %}<strong>Methods</strong>{{ toc }}
+{% else %}
+<strong>{{ label('User guide|使用指南') }}</strong>
+{{ item(guide+'index',label('Overview|概览')) }}
+{% for text,key in guide_links %}{{ item(guide+key,label(text)) }}{% endfor %}
+<strong>{{ label('Experiments|模拟实践') }}</strong>
+{{ item(guide+'recipes',label('Simulation examples|模拟实例')) }}{{ item(guide+'paths',label('Interactive trajectories|交互轨迹')) }}
+{{ item(guide+'xy-study',label('XY experiment|XY 对照实验')) }}{{ item(guide+'sources',label('Example sources|示例来源')) }}
+{{ item(paper,label('Paper comparisons|论文对照')) }}
+<strong>{{ label('Resources|资源') }}</strong>
+{{ item('api/index',label('API reference|API 参考')) }}{{ item('atlas',label('Methods atlas|方法库')) }}{{ item('building',label(help_title)) }}
+{% endif %}
+{% endmacro %}
+{% macro gallery() %}
+<div class="tiles">{% for key,details in plots.items() if key!='waves' %}
+<a class="tile" href="{{ pathto(linkplot+key) }}">
+<div class="art {{ key }}"><img src="{{ pathto('_static/'+key+'.svg',1) }}" alt="{{ label(details[1]) }}"></div>
+<strong>{{ label(details[0]) }}</strong><span>{{ label(details[1]) }}</span></a>
+{% endfor %}</div>
+{% endmacro %}
+<body>
+<a href="#main" class="skip">{{ label('Skip to content|跳至正文') }}</a>
+<header><div class="top">
+<button class="only-small icon-btn" id="menu" aria-label="{{ label('Navigation|导航') }}" aria-controls="mobile" aria-expanded="false">{{ icon('menu') }}</button>
+{{ brand() }}<span class="version">v{{ release }}</span>
+<nav class="wide">{{ mainnav() }}</nav>
+<div class="actions">
+<button class="search-open" aria-label="{{ label('Search documentation|搜索文档') }}">{{ icon('search') }}<span>{{ label('Search docs|搜索文档') }}</span><kbd>/</kbd></button>
+<a class="language" href="{{ pathto(language_target) }}">{{ icon('globe') }}{{ label('中文|EN') }}</a>
+<button class="icon-btn theme" aria-label="{{ label('Switch color theme|切换明暗模式') }}">{{ icon('moon') }}{{ icon('sun') }}</button>
+{% if release_url %}<a class="icon-btn github" aria-label="GitHub" href="https://github.com/YuboShi666/statphys">{{ icon('github') }}</a>{% endif %}
+</div></div></header>
+<nav class="side" id="mobile" hidden>{{ mainnav() }}<hr>{{ side() }}</nav>
+{% if home %}
+<main id="main" role="main">
+<section class="hero"><div class="wrap intro">
+<div class="lead">
+<div class="eyebrow">{{ label('StatPhys documentation|StatPhys 使用文档') }}</div>
+<h1>{% if zh %}用 Python 模拟<br>统计物理系统{% else %}Statistical physics<br>in Python{% endif %}</h1>
+<p>{{ label('Simulate interacting particles, spins and stochastic fields. Test your results against theory and published experiments.|模拟相互作用的粒子、自旋和随机场，用理论预测与已发表的实验结果检验你的模拟。') }}</p>
+<div class="hero-actions"><a class="button primary" href="{{ pathto(guide+'quickstart') }}">{{ icon('book') }}{{ label('Quickstart|快速入门') }}</a><a href="{{ pathto(guide+'install') }}" class="button">{{ icon('shell') }}{{ label('Installation|安装说明') }}</a></div>
+<div class="guide-credit">
+{{ byline() }}
+{% if release_url %}<span>{{ label('Introduction|英文介绍') }}{% if intro_version != release %} (v{{ intro_version }}){% endif %}
+<a href="{{ pathto('statphys.pdf',1) }}" type="application/pdf">PDF</a></span>
+{% endif %}
+</div>
+</div>
+<figure class="surface">
+<a href="{{ pathto(linkplot+'waves') }}"><img id="wave" src="{{ pathto('_static/wave-1.svg',1) }}" width="710" height="405" alt="{{ label('Two wave packets crossing in a chain of 160 oscillators|两个波包在 160 个耦合振子中传播') }}"></a>
+<figcaption><a href="{{ pathto(linkplot+'waves') }}">{{ label('Coupled Langevin dynamics|耦合朗之万动力学') }}</a>
+<div role="group" aria-label="{{ label('Bath temperature|热浴温度') }}">
+{% for temp in ['0','0.0005','0.005'] %}<button data-wave="{{ pathto('_static/wave-'+loop.index0|string+'.svg',1) }}" aria-pressed="{{ 'true' if loop.index0==1 else 'false' }}">T = {{ temp }}</button>{% endfor %}</div>
+</figcaption>
+</figure>
+</div></section>
+<section class="wrap explore">
+<div class="between"><h2>{{ label('Simulation gallery|模拟图集') }}</h2><a class="all" href="{{ pathto(guide+'recipes') }}">{{ icon('grid') }}{{ label('All examples|所有示例') }}</a></div>
+{{ gallery() }}
+</section>
+<section class="wrap resources">
+{% for heading,copy,links in [
+('User guide|使用指南','Choose a model and check its physical limits.|选择模型并检查物理极限。',[(guide+'choose','Choose a solver|选择求解器'),(guide+'scaling','Simulate large systems|多自由度模拟'),(guide+'paths','Explore trajectories|交互轨迹')]),
+('Research applications|论文应用','Compare simulations with published results.|使用论文中的结果验证模拟。',[(mirror,'Constrained Monte Carlo|约束蒙特卡洛'),('applications/howse','Self-propelled colloids|自驱动胶体'),('applications/barato','Molecular motor precision|分子马达的精度'),(paper,'All comparisons|全部论文对照')]),
+('Reference|参考资料','Look up a function or a numerical method.|查阅函数接口和数值算法。',[(guide+'sources','Example sources|示例来源'),('api/index','API reference|API 参考'),('atlas','Methods atlas|方法库'),('building',help_title)])] %}
+<div><h2>{{ label(heading) }}</h2><p>{{ label(copy) }}</p>{% for key,text in links %}{{ item(key,label(text)) }}{% endfor %}</div>
+{% endfor %}
+</section>
+</main>
+{% else %}
+<div class="manual {% if directory %}example-index{% elif area=='atlas' or pagename=='api/index' %}broad{% endif %}">
+{% if not directory %}
+<nav class="side desktop" aria-label="{{ label('Section navigation|章节导航') }}">{{ side() }}</nav>
+{% endif %}
+<main id="main" role="main">
+<div class="crumb">{{ item(start,label('Documentation|说明文档')) }}<span>/</span>{% if pagename in api %}{{ item('api/index',api[pagename].group) }}{% else %}{% for section,text,key in nav if section==area %}{{ item(key,label(text)) }}{% endfor %}{% endif %}</div>
+<article>
+{% if directory %}<div class="example-heading">{% endif %}
+{% block body %}{% endblock %}
+{% if directory %}
+<a class="source-directory" href="{{ pathto(guide+'sources') }}">{{ icon('code') }}{{ label('Code & sources|代码与出处') }}</a>
+</div>
+{% endif %}
+{% if pagename=='api/index' %}
+<div class="filter"><input type="search" aria-label="Filter API" placeholder="Filter by function, alias or keyword" data-filter="api"><output></output></div>
+<p class="no-match" hidden>No matches. Try a shorter query or clear the filter.</p>
+{% for group in groups %}<section class="api-group listing" id="{{ slug(group) }}"><h2>{{ group }}</h2>
+{% for key,info in api.items() if info.group==group %}
+<a href="{{ pathto(key) }}" class="entry" data-alias="{{ info.names|join(' ') }}"><code>sp.{{ info.name }}</code><span>{{ info.summary }}</span></a>{% endfor %}</section>{% endfor %}
+{% elif directory %}
+{% include "examples.html" %}
+{% endif %}
+</article>
+</main>
+{% if area!='atlas' and pagename!='api/index' and not pagename.endswith('/recipes') %}
+<aside class="contents">{% if display_toc %}<strong>{{ label('On this page|本页目录') }}</strong>{{ toc }}{% endif %}</aside>
+{% endif %}
+</div>
+{% endif %}
+<footer><div class="wrap between">
+<span>{% if release_url %}<a href="{{ release_url|e }}">{% endif %}StatPhys v{{ release }}{% if release_url %}</a>{% endif %} · {{ byline() }}</span>
+<div>{{ item('licensing',label('License and citation|许可与引用')) }}{{ item('building',label(help_title)) }}{% if release_url %}<a href="https://github.com/YuboShi666/statphys">GitHub</a>{% endif %}</div>
+</div></footer>
+<dialog id="lookup" aria-label="{{ label('Search documentation|搜索文档') }}">
+<div class="search-bar">{{ icon('search') }}<input type="search" id="query" placeholder="{{ label('Find a topic, model or function|查找主题、模型或函数') }}" aria-label="{{ label('Search|搜索') }}" autocomplete="off"><button class="icon-btn" aria-label="{{ label('Close|关闭') }}">{{ icon('close') }}</button></div>
+<div id="matches" aria-live="polite"></div>
+<form action="{{ pathto('search') }}" method="get"><input name="q" type="hidden"><button>{{ label('Search full text|搜索全文') }}</button></form>
+</dialog>
+</body></html>

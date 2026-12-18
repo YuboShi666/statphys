@@ -1,0 +1,21 @@
+name: Physics question
+description: Discuss model conventions, convergence or a paper comparison.
+title: "[Physics] "
+body:
+  - type: textarea
+    id: model
+    attributes:
+      label: Model and question
+      description: Give the equations, units, boundary conditions, stochastic convention and any reference.
+    validations:
+      required: true
+  - type: textarea
+    id: protocol
+    attributes:
+      label: Simulation protocol
+      description: Include the version, backend, seeds, time step, lattice size, initialization, warm-up, stride and number of replicas.
+  - type: textarea
+    id: observation
+    attributes:
+      label: Observations
+      description: What observable, uncertainty and finite-size or time-step checks have you tried?

@@ -1,0 +1,258 @@
+[
+  {
+    "id": "quickstart",
+    "icon": "zap",
+    "label": "Quickstart|快速入门",
+    "api": "gillespie stationary JumpPath",
+    "title": "Run your first simulation|第一次模拟",
+    "intro": "A switch flips from 0 to 1 twice as fast as it flips back. Measure the fraction of time spent in each state and compare it with the stationary distribution.|一个开关从 0 跳到 1 的速率是反向的两倍。模拟它在每个状态的停留时间，再和稳态分布比较。",
+    "eq": "p₀ = k₁₀ / (k₀₁ + k₁₀) = 1/3     ·     p₁ = 2/3",
+    "code": "import statphys as sp\nfrom importlib.metadata import version\n\nrates = [[0, 2], [1, 0]]\npath = sp.gillespie(rates, initial=0, t_end=1000, seed=1)\n\nprint(version(\"statphys\"))\nprint(path.occupation().round(4))\nprint(sp.stationary(rates).round(4))",
+    "params": [
+      "rates|Each row is a source state. Off-diagonal entries are rates per unit time. Leave the diagonal zero.|每行表示出发状态，非对角元是单位时间的跳跃速率，对角元填零。",
+      "initial|Start in state 0. State indices begin at zero.|从状态 0 出发。状态编号从零开始。",
+      "t_end|Stop at physical time 1000. The event count is random.|模拟到物理时间 1000，跳跃次数是随机的。",
+      "seed|Replay this draw in the same build. Save the version with the seed.|同一构建下可复现。请同时记录版本和种子。"
+    ],
+    "read": "The first vector weights each visit by its duration, including the last partial visit. The second is the exact stationary law. Increase t_end tenfold and compare several seeds to see the sampling error change.|第一个向量按停留时长加权，包括结束前的最后一次停留。第二个向量是精确稳态分布。把 t_end 增大十倍，用多个种子观察抽样误差。",
+    "tip": "Counting visits gives roughly equal proportions in this alternating chain. Use occupation() for time averages.|本例两个状态交替出现，数访问次数会得到近似 1∶1。用 occupation() 计算时间占比。",
+    "ref": "computation"
+  },
+  {
+    "id": "brownian",
+    "icon": "route",
+    "label": "Brownian motion|布朗运动",
+    "api": "brownian msd random_walk brownian_bridge",
+    "title": "Measure diffusion|测量扩散系数",
+    "intro": "Estimate a diffusion coefficient from many independent two-dimensional paths. The mean squared displacement grows linearly with elapsed time in free diffusion.|模拟多条独立的二维轨迹，用均方位移的线性增长估算自由扩散系数。",
+    "eq": "⟨‖X(t) − X(0)‖²⟩ = 2 d D t",
+    "code": "import statphys as sp\n\nr = sp.brownian(500, dt=0.01, diffusion=0.75,\n                dimensions=2, paths=2048, stride=10, seed=10)\ndistance = sp.msd(r.x)\nestimate = distance[-1] / (4 * r.t[-1])\n\nprint(r.x.shape)\nprint(round(estimate, 3))",
+    "params": [
+      "diffusion|D has units of squared length per time. Each Cartesian increment has variance 2 D dt.|D 的单位是长度平方除以时间。每个坐标的增量方差为 2 D dt。",
+      "steps, dt|500 intervals of 0.01 give a total duration of 5.|500 个时间步，每步 0.01，总时长为 5。",
+      "paths, dimensions|Independent realizations and spatial coordinates occupy separate axes.|独立轨迹与空间坐标分别占用两个数组轴。",
+      "stride|Keep every tenth observation. The stride must divide steps exactly.|每十步记录一次，步数必须能被记录间隔整除。"
+    ],
+    "read": "The axes are time, path and coordinate. With the initial frame there are 51 observations. The final estimate should be close to 0.75. For one coordinate in one dimension, plot r.x[:, 0, 0].|三个轴依次为时间、轨迹和坐标。包括初始帧共有 51 帧。估计结果应接近 0.75。画第一条轨迹的第一个坐标可用 r.x[:, 0, 0]。",
+    "tip": "sp.msd averages over paths from a common start. For one long record with multiple time origins, use sp.time_averaged_msd instead.|sp.msd 从共同起点做系综平均。只有一条长轨迹时可用 sp.time_averaged_msd 做多时间原点平均。",
+    "ref": "processes"
+  },
+  {
+    "id": "langevin",
+    "icon": "activity",
+    "label": "Langevin dynamics|朗之万动力学",
+    "api": "fast_langevin overdamped underdamped generalized",
+    "title": "Thermalize a harmonic oscillator|谐振子的热弛豫",
+    "intro": "An underdamped oscillator exchanges energy with a thermal bath. Compare the final spread in position and velocity with equipartition.|欠阻尼谐振子和热浴交换能量。用能量均分定理检查终态位置与速度的方差。",
+    "eq": "m dv = (−k x − γ v) dt + √(2 γ kᴮ T) dW",
+    "code": "import numpy as np\nimport statphys as sp\n\nr = sp.fast_langevin(\n    \"underdamped\", np.zeros(2048),\n    linear=-2, mass=2, gamma=2, temperature=3,\n    dt=0.01, steps=5000, stride=100, workers=2, seed=42\n)\nprint(r.x.shape)\nprint(round(r.x[-1].var(), 3), round(r.v[-1].var(), 3))",
+    "params": [
+      "model|Use underdamped for inertia, overdamped for position dynamics, or ou for an exact mean-reverting Gaussian transition.|保留惯性用 underdamped，仅模拟位置用 overdamped，均值回复高斯过程可用精确的 ou。",
+      "linear|The force is bias + linear × x + cubic × x³. A stable harmonic trap has linear = −k.|力为 bias + linear × x + cubic × x³。稳定谐势需要 linear = −k。",
+      "gamma, mass|Friction has units of mass per time. The inertial relaxation scale is mass / gamma.|摩擦系数的单位为质量除以时间，惯性弛豫时间为 mass / gamma。",
+      "temperature|The default Boltzmann constant is one. Use consistent reduced units.|默认玻尔兹曼常数为 1，所有物理量需使用一致的约化单位。"
+    ],
+    "read": "The two target variances are T/k and T/m, both 1.5 here. Each element of x0 evolves as an independent scalar path. Compute the final variance across paths.|本例位置和速度的理论方差分别是 T/k 和 T/m，均为 1.5。x0 的每个元素代表一条独立轨迹，终态方差沿轨迹轴计算。",
+    "tip": "The native underdamped integrator uses BAOAB splitting. Halve dt and double steps to test discretization error at the same final time.|原生欠阻尼积分器采用 BAOAB 分裂。把 dt 减半、steps 加倍，在相同终止时间检验离散误差。",
+    "ref": "langevin"
+  },
+  {
+    "id": "noise",
+    "icon": "audio-lines",
+    "label": "Noise generators|噪声生成",
+    "api": "noise.generate GaussianNoise ou_noise telegraph_noise powerlaw_noise",
+    "title": "Check colored noise|检查有色噪声",
+    "intro": "Generate a stationary Ornstein–Uhlenbeck signal and measure its correlation at a fixed physical lag.|生成稳态 Ornstein–Uhlenbeck 信号，并在指定的物理时间延迟下估计相关函数。",
+    "eq": "C(τ) = σ² exp(−r |τ|)",
+    "code": "import numpy as np\nimport statphys as sp\n\nx = sp.noise.generate(\"ou\", rate=2, std=1, samples=500,\n                      dt=0.01, paths=256, seed=62)\nlag = 25\nprint(x.shape)\nprint(round(np.mean(x[:-lag] * x[lag:]), 3))\nprint(round(np.exp(-2 * lag * 0.01), 3))",
+    "params": [
+      "kind|Use ou for Gaussian relaxation, telegraph for symmetric switching, powerlaw for a band-limited spectrum or covariance for a custom correlation.|ou 表示高斯弛豫，telegraph 表示对称切换，powerlaw 表示带限幂律谱，covariance 可指定相关函数。",
+      "rate|The OU decay rate is the reciprocal correlation time. A symmetric telegraph signal decorrelates at twice its switching rate.|OU 衰减率是相关时间的倒数。对称电报信号的相关衰减率为切换率的两倍。",
+      "std|Stationary standard deviation, in the same units as the signal.|稳态标准差，单位与信号相同。",
+      "samples|Each column is a realization. The first axis has exactly this many samples.|每一列是一条实现，第一轴的长度恰好为 samples。"
+    ],
+    "read": "At lag 25 the time difference is 0.25 and the normalized target is exp(−0.5). Here the mean is zero and the variance one. For a nonzero mean subtract it before estimating covariance.|延迟 25 个采样点对应时间 0.25，目标相关为 exp(−0.5)。本例均值为零、方差为一，非零均值时要先去均值。",
+    "tip": "White-noise samples with std=1 have unit variance. Multiply by √dt to obtain increments of a standard Wiener process.|std=1 的白噪声样本方差为一。乘上 √dt 才是标准维纳增量。",
+    "ref": "processes"
+  },
+  {
+    "id": "sde",
+    "icon": "function-square",
+    "label": "Stochastic equations|随机微分方程",
+    "api": "solve_sde convert_drift solve_vector linear_sde",
+    "title": "Solve a custom Itô equation|求解自定义伊藤方程",
+    "intro": "Use vectorized callbacks for geometric Brownian motion. This multiplicative-noise model gives a simple test of drift conventions.|用向量化函数模拟几何布朗运动。它的噪声依赖状态，适合检查不同随机积分约定下的漂移项。",
+    "eq": "dX = μ X dt + σ X dW     ·     E[X(t)] = X₀ exp(μt)",
+    "code": "import numpy as np\nimport statphys as sp\n\nmu, sigma = 0.2, 0.4\nr = sp.solve_sde(\n    lambda x, t: mu*x, lambda x, t: sigma*x, 1.0,\n    dt=0.005, steps=400, paths=4096, stride=40,\n    method=\"milstein\", diffusion_dx=lambda x, t: sigma, seed=8\n)\nprint(round(r.x[-1].mean(), 3), round(np.exp(mu*r.t[-1]), 3))",
+    "params": [
+      "drift, diffusion|Both callbacks receive the current state array followed by physical time.|两个回调函数依次接收当前状态数组和物理时间。",
+      "method|Euler and Milstein use the Itô convention. Stochastic Heun uses Stratonovich.|Euler 与 Milstein 采用伊藤约定，随机 Heun 采用斯特拉托诺维奇约定。",
+      "diffusion_dx|Milstein needs the derivative of the diffusion amplitude with respect to the state. Here it is constant.|Milstein 需要扩散振幅对状态的导数，此处为常数。"
+    ],
+    "read": "At time 2, the exact mean is about 1.492. More paths reduce sampling noise. Smaller time steps control integration error. For coupled noise channels use sp.solve_vector.|时间 2 时精确均值约为 1.492。增加轨迹数降低抽样噪声，减小步长控制积分误差。耦合噪声通道可用 sp.solve_vector。",
+    "tip": "For the same process in Stratonovich form, use (μ − σ²/2) X as the drift. Changing only the integrator changes the model.|同一个过程在斯特拉托诺维奇约定下的漂移为 (μ − σ²/2) X。只换积分器会改变物理模型。",
+    "ref": "processes"
+  },
+  {
+    "id": "memory",
+    "icon": "waves",
+    "label": "Memory kernels|记忆核",
+    "api": "prony_gle fractional_gle solve_gle generalized",
+    "title": "Simulate a bath with memory|模拟具有记忆的热浴",
+    "intro": "Represent a memory kernel by two exponentially relaxing modes. The exact linear solver reports ensemble moments without saving all trajectories.|用两个指数弛豫模式表示记忆核。精确线性求解器可以仅输出系综矩，节省完整轨迹的存储。",
+    "eq": "K(t) = Σᵢ (γᵢ / τᵢ) exp(−t / τᵢ)",
+    "code": "import statphys as sp\n\nr = sp.prony_gle(\n    1.0, gamma=[0.4, 0.6], tau=[0.1, 1.0],\n    stiffness=1.0, temperature=1.0,\n    dt=0.05, steps=400, paths=2048, stride=10,\n    store=False, seed=71\n)\nprint(round(r.mean[-1, 0], 3), round(r.variance[-1, 0], 3))",
+    "params": [
+      "gamma, tau|Pair each integrated friction weight with a positive memory time. The sum of the weights gives the integrated friction.|每个积分摩擦权重对应一个正的记忆时间，权重之和给出总积分摩擦。",
+      "stiffness|A positive value adds a harmonic restoring force.|正数对应谐振回复力。",
+      "store|False returns per-frame population statistics. Coordinate zero is the position.|False 返回逐帧的系综统计量，第零个分量是位置。"
+    ],
+    "read": "The initial displacement relaxes toward zero. In the chosen units the equilibrium position variance is one. Check both by extending the observation time.|平均位移从初态向零弛豫，当前单位下平衡位置方差为一。延长观测时间检查两者。",
+    "tip": "The exact transition assumes a linear force and an exponential sum. Use sp.solve_gle for a general force and inspect the kernel discretization.|精确转移适用于线性力与指数和。一般的力可用 sp.solve_gle，并检查记忆核的离散化。",
+    "ref": "coupled_memory"
+  },
+  {
+    "id": "jump",
+    "icon": "git-fork",
+    "label": "Jump processes|跳跃过程",
+    "api": "gillespie JumpPath gillespie_ensemble hawkes",
+    "title": "Read an event trajectory|读取事件轨迹",
+    "intro": "Simulate a continuous-time Markov chain, count directed transitions and sample the irregular path on a regular observation grid.|模拟连续时间马尔可夫链，统计有向跳跃次数，再将不等间隔事件轨迹采样到均匀时间网格上。",
+    "eq": "λᵢ = Σⱼ≠ᵢ rᵢⱼ     ·     P(i → j | jump) = rᵢⱼ / λᵢ",
+    "code": "import numpy as np\nimport statphys as sp\n\nrates = [[0, 2, 1], [1, 0, 2], [2, 1, 0]]\npath = sp.gillespie(rates, 0, 100.0, seed=8)\ngrid = np.linspace(0, path.end, 101)\nprint(path.at(grid)[:8])\nprint(path.counts())\nprint(path.occupation().round(3))",
+    "params": [
+      "rates|A square matrix of nonnegative jump rates with zeros on the diagonal.|跳跃速率矩阵为方阵，元素非负，对角元为零。",
+      "path.at|Return the state at each requested time. At a jump the new state is returned.|返回指定时刻的状态。跳跃时刻返回跳跃后的状态。",
+      "path.counts|Matrix element i, j counts transitions from i to j.|矩阵第 i 行第 j 列给出从 i 到 j 的跳跃次数。"
+    ],
+    "read": "All three states have exit rate 3. Over 100 units expect about 300 jumps and roughly equal time in each state, even though clockwise transitions are more frequent.|三个状态的离开速率均为 3。经过 100 个时间单位预计约有 300 次跳跃。各状态时间占比接近相等，顺时针跳跃仍更频繁。",
+    "tip": "A coarse observation grid can miss many jumps. Compute currents from the original event counts. For large ensembles use sp.gillespie_ensemble.|稀疏采样会遗漏跳跃。计算流时应使用原始事件计数。大批量计算可使用 sp.gillespie_ensemble。",
+    "ref": "event_currents"
+  },
+  {
+    "id": "monte",
+    "icon": "dices",
+    "label": "Monte Carlo|蒙特卡洛",
+    "api": "metropolis_hastings MCMCRun TimeSeries",
+    "title": "Sample a target density|从目标密度采样",
+    "intro": "Use a Gaussian random walk to sample a standard normal target. The normalization constant cancels in the Metropolis ratio.|用高斯随机游走提议对标准正态目标分布采样。归一化常数在接受比中抵消。",
+    "eq": "log π(x) = −x² / 2 + constant",
+    "code": "import statphys as sp\n\nchain = sp.metropolis_hastings(\n    lambda x: -0.5*x*x, 0.0, scale=1.5,\n    burn_in=1000, samples=10000, seed=23\n)\nseries = sp.TimeSeries(chain.samples)\nprint(round(chain.samples.mean(), 3), round(chain.samples.var(), 3))\nprint(round(chain.acceptance, 3), round(series.effective_sample_size()))",
+    "params": [
+      "log_density|Return an unnormalized log probability. Use negative infinity outside the support.|返回未归一化对数概率，支持集外使用负无穷。",
+      "scale|Proposal width controls the tradeoff between small moves and rejected jumps.|提议宽度决定移动距离和拒绝率之间的权衡。",
+      "burn_in, samples|Discard the initial transitions and then retain the requested number of draws.|丢弃初始转移，再保留指定数量的样本。"
+    ],
+    "read": "The first line should approach mean zero and variance one. The next line reports acceptance and the estimated effective sample size for the mean.|第一行应接近均值零、方差一。第二行给出接受率和估计均值时的有效样本量。",
+    "tip": "High acceptance can reflect tiny moves. Compare effective sample size per second and start independent chains in different regions.|高接受率可能来自极小的提议步长。比较每秒有效样本量，并从不同区域启动独立链。",
+    "ref": "processes"
+  },
+  {
+    "id": "xy",
+    "icon": "grid-3x3",
+    "label": "Vision-cone XY|视锥 XY 模型",
+    "api": "NonreciprocalXY Langevin XYResult vortex_charge",
+    "title": "Compare 240° and 360° vision|比较 240° 与 360° 视锥",
+    "intro": "Run two angular lattices from the same random configuration with matched thermal noise. Narrowing the cone allows directional interactions.|从同一随机初态出发，使用相同热噪声模拟两个角度晶格。收窄视锥可以产生方向相关的非互易相互作用。",
+    "eq": "dθᵢ = Fᵢ dt / γ + √(2 kᴮ T / γ) dWᵢ",
+    "code": "import statphys as sp\n\nsize = (16, 16)\nobs = [\"magnetization\", \"vortex_density\", \"entropy_production\"]\nfor angle in (240, 360):\n    model = sp.NonreciprocalXY(size, vision_angle=angle)\n    theta = model.initial_state(\"random\", seed=4)\n    solver = sp.Langevin(model, temperature=0.5, dt=0.005)\n    r = solver.run(2000, initial=theta, burn_in=1000, stride=10,\n                   observables=obs, store=False, seed=22)\n    print(angle, [round(float(r.moments[k].mean), 4) for k in obs])",
+    "params": [
+      "vision_angle|Full aperture in degrees. Spin angles use radians. At 360° all four neighbors are visible.|参数为完整开角，单位是度。自旋角用弧度。360° 时四个近邻均可见。",
+      "burn_in, steps|The 1000 warm-up steps precede 2000 production steps. With stride 10 each average uses 200 measurements.|1000 步预热之后才开始 2000 步生产段。每 10 步测量一次，共 200 次。",
+      "store|False keeps the final configuration and running moments. Use True for traces and block diagnostics.|False 仅保留终态和在线统计量。要检查轨迹及分块统计时用 True。"
+    ],
+    "read": "Each row gives the aperture, magnetization magnitude, mean absolute plaquette winding and Euler path entropy estimate. The two rows form one paired comparison.|每行依次是开角、磁化强度模、平均每个元胞的绝对绕数和欧拉路径熵产生估计。两行构成一次配对对照。",
+    "tip": "This short run cannot establish stationarity. Compare ordered and random starts, lengthen warm-up, halve dt at fixed physical time and repeat independent pairs. The 360° equilibrium control can have finite-step bias.|这次短模拟不能证明稳态。应比较有序和随机初态、延长预热、固定物理时长减半步长，并重复独立配对。360° 平衡对照仍可能有有限步长偏差。",
+    "ref": "vision_cone"
+  },
+  {
+    "id": "thermo",
+    "icon": "refresh-cw",
+    "label": "Nonequilibrium|非平衡统计",
+    "api": "stationary currents entropy_production detailed_balance",
+    "title": "Diagnose a driven ring|诊断受驱动环",
+    "intro": "Test detailed balance for a three-state ring. Equal populations can coexist with a persistent current.|检查三态环上的细致平衡。均匀的稳态分布可以与持续的概率流共存。",
+    "eq": "Jᵢⱼ = pᵢ rᵢⱼ − pⱼ rⱼᵢ",
+    "code": "import statphys as sp\n\nfor a in (1, 2):\n    rates = [[0, a, 1], [1, 0, a], [a, 1, 0]]\n    p = sp.stationary(rates)\n    j = sp.currents(rates, p)\n    sigma = sp.entropy_production(rates, p)\n    print(a, p.round(3), round(j[0, 1], 3), round(sigma, 4))",
+    "params": [
+      "a|Clockwise rate in units of the fixed reverse rate.|以固定逆向速率为单位的顺时针速率。",
+      "p|Stationary probabilities in state order. The stationary law must be unique.|按状态顺序排列的稳态概率。稳态分布必须唯一。",
+      "sigma|Total entropy production rate, with k_b=1 in this example.|总熵产生率，本例取 k_b=1。"
+    ],
+    "read": "Both rows have uniform occupation. Symmetric rates have zero net current. With a=2 each clockwise edge carries 1/3 and the total entropy rate is log(2).|两行均为均匀分布。对称速率下净流为零。a=2 时每条顺时针边的净流为 1/3，总熵产生率为 log(2)。",
+    "tip": "Use both directions on each edge for a finite entropy rate. A positive flux with zero reverse flux can produce infinite entropy production.|有限熵产生率需要考虑每条边的两个方向。有正向流而反向流为零时熵产生率可能发散。",
+    "ref": "event_currents"
+  },
+  {
+    "id": "rare",
+    "icon": "scan-line",
+    "label": "Rare events|稀有事件",
+    "api": "current_tail ProbabilityEstimate doob_transform",
+    "title": "Estimate a current tail|估计电流大偏差概率",
+    "intro": "Bias a jump process toward an unusually high time-averaged current and reweight paths back to the original dynamics.|把跳跃过程偏置到较高的时间平均流附近，再重加权回原始动力学。",
+    "eq": "j = (N₊ − N₋) / t     ·     2 exp(s) − exp(−s) = j",
+    "code": "import numpy as np\nimport statphys as sp\n\nrates = np.array([[0., 2., 1.], [1., 0., 2.], [2., 1., 0.]])\nj = 3.5\ns = np.log((j + np.sqrt(j*j + 8)) / 4)\ntail = sp.current_tail(rates, rates-rates.T, 0, 20.,\n                       threshold=j, bias=s, paths=12000, seed=483)\nprint(f\"{tail.probability:.3g}\", f\"{tail.sem:.2g}\", round(tail.effective_hits))",
+    "params": [
+      "increments|For these rates, subtracting the transpose gives directed counts of +1 and −1.|本例中速率矩阵减去转置恰好得到 +1 和 −1 的有向计数。",
+      "threshold|The inclusive rate threshold 3.5 corresponds to at least 70 net jumps in 20 units.|流阈值 3.5 包括等号，对应 20 个时间单位中至少 70 次净跳跃。",
+      "bias|Choose the tilt to make rare outcomes frequent under the proposal.|选择倾斜参数，使原本稀有的结果在提议过程中频繁出现。"
+    ],
+    "read": "Read the probability, its estimated standard error and the effective weighted hit count. Independent seeds should give consistent estimates within sampling noise.|依次读取概率、估计标准误和有效加权命中数。用多个独立种子检查结果在抽样误差内是否一致。",
+    "tip": "Small effective hit counts signal unstable weights. Compare with a less extreme threshold where direct simulation can resolve the probability.|有效命中数较低表明权重不稳定。可降低阈值到直接模拟可以分辨的范围进行对照。",
+    "ref": "event_currents"
+  },
+  {
+    "id": "analysis",
+    "icon": "chart-no-axes-combined",
+    "label": "Time series|时间序列",
+    "api": "TimeSeries autocorrelation noise_spectrum",
+    "title": "How many independent samples?|有多少独立样本？",
+    "intro": "A long time series may contain much less information than its length suggests. Estimate the effective sample size and inspect the spectrum.|相关性会降低长序列中的独立信息量。可以估计有效样本量并检查功率谱。",
+    "eq": "ρ(Δt) = exp(−r Δt)",
+    "code": "import statphys as sp\n\nx = sp.noise.generate(\"ou\", samples=20000, rate=1.0,\n                      dt=0.05, seed=90)\nts = sp.TimeSeries(x[:, 0], dt=0.05)\nfreq, power = ts.power_spectrum(segment=512)\nprint(ts.autocorrelation(max_lag=3).round(3))\nprint(round(ts.effective_sample_size()), round(freq[-1], 2))",
+    "params": [
+      "values|Pass a single finite, uniformly sampled record. Select a path before analysis.|传入一条有限且均匀采样的序列。分析前先选出一条轨迹。",
+      "dt|Spacing of saved samples. Include any recording stride.|保存样本之间的时间间隔，需计入记录间隔。",
+      "segment|Window length in samples for spectral averaging.|功率谱平均的窗口长度，单位是采样点。"
+    ],
+    "read": "Lag zero is one. Lag one is near exp(−0.05). The effective sample count is much smaller than 20000. The last frequency is 10 cycles per time unit.|零延迟相关为一，首个延迟约为 exp(−0.05)。有效样本量远小于 20000，最高频率为每单位时间 10 个周期。",
+    "tip": "A drifting mean can invalidate a stationary error estimate. Check time windows and independent runs before interpreting the standard error.|均值漂移会破坏稳态误差估计。解释标准误之前应检查不同时间窗与独立轨迹。",
+    "ref": "processes"
+  },
+  {
+    "id": "scans",
+    "icon": "sliders-horizontal",
+    "label": "Parameter scans|参数扫描",
+    "api": "replica_scan parameter_scan ReplicaSummary",
+    "title": "Quantify uncertainty across runs|用独立副本量化不确定度",
+    "intro": "Repeat a diffusion measurement at three input values. Each callback receives an independent seed and returns a small dictionary.|在三个输入值下重复测量扩散系数。每次回调接收独立种子，返回一个小字典。",
+    "eq": "SEM = s / √R",
+    "code": "import statphys as sp\n\ndef measure(D, *, seed):\n    r = sp.brownian(100, dt=0.01, diffusion=D,\n                    paths=256, stride=100, seed=seed)\n    return {\"D\": sp.msd(r.x)[-1] / (2*r.t[-1])}\n\ngrid = sp.replica_scan(measure, [0.5, 1., 2.],\n                       replicas=12, workers=2, seed=24)\nfor row in grid:\n    print(row.point, round(row.mean[\"D\"], 3), round(row.sem[\"D\"], 3))",
+    "params": [
+      "replicas|At least two runs per point. Each produces one estimate of D.|每个参数点至少两次独立运行。每次返回一个 D 的估计值。",
+      "workers|Threads evaluate replicas concurrently. A fixed root seed and grid preserve stream assignment.|线程并行计算副本。固定根种子和网格时，随机流分配保持一致。",
+      "sem|Between-replica sample standard deviation divided by the square root of the replica count.|副本之间的样本标准差除以副本数量的平方根。"
+    ],
+    "read": "Each row contains the input, estimated mean and one standard error. Use row.samples and row.seeds to audit individual runs. Use parameter_scan for one run per point.|每行分别为输入值、均值估计和一个标准误。用 row.samples 和 row.seeds 检查单次运行。每个点只跑一次时用 parameter_scan。",
+    "tip": "One SEM is not a 95% interval. For independent approximately Gaussian estimates use a Student t multiplier. No sampling interval corrects an insufficient burn-in.|一个标准误并非 95% 区间。对于近似高斯的独立估计，可乘以学生 t 分布临界值。抽样区间无法纠正预热不足。",
+    "ref": "computation"
+  },
+  {
+    "id": "plotting",
+    "icon": "chart-spline",
+    "label": "Plotting|科研绘图",
+    "api": "ising_scan plot_scan paper_style",
+    "title": "Export a paper figure|导出论文插图",
+    "intro": "Scan a finite square Ising lattice across temperatures and save energy per spin with block standard errors. Install the plot extra first.|在多个温度下模拟有限二维 Ising 方格，绘制每自旋能量和分块标准误。请先安装 plot 可选依赖。",
+    "eq": "e = ⟨E⟩ / L²",
+    "code": "import statphys as sp\n\ndata = sp.ising_scan(8, [1.9, 2.1, 2.3, 2.5],\n                     algorithm=\"wolff\", seed=7)\nwith sp.paper_style():\n    ax = sp.plot_scan(data, \"energy\", error=\"energy_sem\",\n                      label=\"$L=8$\")\n    ax.figure.savefig(\"energy.pdf\", bbox_inches=\"tight\")\nprint(data[\"energy\"].round(3))",
+    "params": [
+      "size|The side length 8 gives 64 spins with periodic boundaries.|边长 8 对应 64 个自旋，使用周期性边界。",
+      "algorithm|A Wolff update flips one cluster. Its unit of time differs from a local sweep.|一次 Wolff 更新翻转一个簇，时间单位与局域扫描不同。",
+      "error|Select a named field in the scan table for vertical error bars.|用扫描表中的字段名称指定纵向误差条。"
+    ],
+    "read": "The example writes energy.pdf in the working directory. The context manager restores Matplotlib settings on exit. Use the returned Axes to adjust limits before saving.|示例在当前工作目录生成 energy.pdf。退出上下文时恢复 Matplotlib 配置。保存前可以通过返回的 Axes 调整坐标范围。",
+    "tip": "The default blocks contain 100 samples. Increase the block length until the error stabilizes and retain enough blocks to estimate the variance.|默认每块 100 个样本。应增加分块长度直到误差稳定，同时保留足够多的块来估计方差。",
+    "ref": "plotting"
+  }
+]

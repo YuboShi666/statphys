@@ -1,0 +1,28 @@
+name: Bug report
+description: Reproduce an installation error, crash or unexpected result.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "For potential security problems, follow SECURITY.md. Remove private data from code and logs."
+  - type: textarea
+    id: setup
+    attributes:
+      label: Environment
+      description: StatPhys tag or commit, Python, OS, CPU architecture, compiler, NumPy, SciPy, backend and install command.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal example
+      description: Include imports, initial state, seed and a small system, or the failing installation command.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+      description: Include the error or the observable with its expected tolerance.
+    validations:
+      required: true

@@ -1,0 +1,56 @@
+<div class="catalog" data-view="grid">
+  <div class="catalog-options" hidden>
+    <div class="topic-bar" role="group" aria-label="{{ label('Physical topic|物理主题') }}">
+      <button type="button" data-topic="" aria-pressed="true">{{ label('All examples|全部示例') }}</button>
+      {% for key, value in topics.items() %}
+      <button type="button" data-topic="{{ key }}" aria-pressed="false">{{ label(value) }}</button>
+      {% endfor %}
+    </div>
+    <div class="catalog-tools">
+      <label class="example-search">{{ icon('search') }}
+        <input type="search" aria-label="{{ label('Search examples|搜索示例') }}" placeholder="{{ label('Search by model, function or author|搜索模型、函数或作者') }}" autocomplete="off">
+      </label>
+      <select aria-label="{{ label('Example type|示例类型') }}">
+        <option value="">{{ label('All types|全部类型') }}</option>
+        {% for key, value in formats.items() %}<option value="{{ key }}">{{ label(value) }}</option>{% endfor %}
+      </select>
+      <button type="button" class="reset-examples" hidden>{{ label('Reset|重置') }}</button>
+      <output aria-live="polite" aria-atomic="true"></output>
+      <div class="view-switch" role="group" aria-label="{{ label('View|显示方式') }}">
+        {% for key, text in [('grid','Grid view|网格视图'),('list','List view|列表视图')] %}
+        <button type="button" data-view="{{ key }}" aria-pressed="{{ 'true' if key=='grid' else 'false' }}" aria-label="{{ label(text) }}" title="{{ label(text) }}">{{ icon(key) }}</button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="example-grid">
+    {% for c in showcase %}
+    {% set route=pathto(c.page) %}
+    {% set art=c.id[5:] if c.kind=='plot' else 'preview-'+c.id %}
+    {% set name=label(c.title) %}
+    <div class="example-card" data-key="{{ c.id }}" data-topic="{{ c.topic }}" data-kind="{{ c.kind }}" data-terms="{{ c.terms|e }}">
+      <a class="example-main" href="{{ route }}">
+        <div class="sample-art {{ art }}"><img {% if loop.index>6 %}loading="lazy"{% endif %} src="{{ pathto('_static/'+('wave-1' if art=='waves' else art)+'.svg',1) }}" alt=""></div>
+        <div class="sample-info">
+          <span class="sample-type">{{ label(formats[c.kind]) }}{% if zh and c.english %} · 英文{% endif %}</span>
+          <strong>{{ name }}</strong>
+          <span class="sample-caption">{{ label(c.caption) }}</span>
+        </div>
+      </a>
+      <div class="sample-links" role="group" aria-label="{{ name }}">
+        {% if c.paired %}
+        <a href="{{ route }}#example-solver">{{ label('Solver|求解器') }}</a>
+        {% else %}
+        <a href="{{ route }}">{{ label('Study|论文对照') if c.kind=='paper' else label('Explore|查看示例') }}</a>
+        {% endif %}
+        <a href="{{ route }}#example-basic">{{ icon('code') }}{{ label('Source code|源代码') if c.id=='paths' else label('Basic code|基础代码') }}</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="empty-catalog" hidden>
+    <strong>{{ label('No matching examples|没有符合条件的示例') }}</strong>
+    <p>{{ label('Try another search or remove the filters.|换一个关键词，或清除筛选条件。') }}</p>
+    <button type="button" class="reset-examples">{{ label('Show all examples|显示全部示例') }}</button>
+  </div>
+</div>

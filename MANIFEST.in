@@ -1,0 +1,14 @@
+include LICENSE THIRD_PARTY_NOTICES.md CITATION.cff CONTRIBUTING.md CHANGELOG.md
+include docs/_data/Shi2026Hamiltonian.bib
+recursive-include src/statphys/backends/cpp *.cpp *.hpp
+recursive-include docs *.md *.csv *.png *.pdf
+recursive-include examples *.py *.md
+recursive-include tools *.py
+recursive-include tests *.py
+recursive-include docs *.rst *.py *.svg *.css *.txt *.json *.html *.js
+prune docs/_build
+recursive-include docs *.woff2
+prune docs/generated
+include SECURITY.md CODE_OF_CONDUCT.md
+recursive-include benchmarks *.py *.md *.json
+global-exclude *.tex *.aux *.log *.py[cod] *.so *.pyd

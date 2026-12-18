@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a solver, observable or workflow improvement.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Physical problem
+      description: Include the equation, system size, current workflow and its limitations.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed interface or behavior
+      description: What would a short example look like?
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Reference and validation
+      description: Cite a paper, an analytic limit or a small reproducible comparison.

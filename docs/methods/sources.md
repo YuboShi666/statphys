@@ -1,0 +1,182 @@
+# Representative sources
+
+[Back to the atlas](README.md)
+
+Each entry shows the first author, the publication year in the indexed record and the title. Dates can reflect online publication. Each DOI appears once.
+
+- Acebrón (2005). [The Kuramoto model: A simple paradigm for synchronization phenomena](https://doi.org/10.1103/revmodphys.77.137).
+- Alexandre (2025). [Bridging Wright-Fisher and Moran models](https://doi.org/10.1016/j.jtbi.2024.112030).
+- Allen (2009). [Forward flux sampling for rare event simulations](https://doi.org/10.1088/0953-8984/21/46/463102).
+- Allen (2010). [An Introduction to Stochastic Processes with Applications to Biology](https://doi.org/10.1201/b12537).
+- Anderson (1954). [A Mathematical Model for the Narrowing of Spectral Lines by Exchange or Motion](https://doi.org/10.1143/jpsj.9.316).
+- Anderson (2007). [A modified next reaction method for simulating chemical systems with time dependent propensities and delays](https://doi.org/10.1063/1.2799998).
+- Assaf (2017). [WKB theory of large deviations in stochastic populations](https://doi.org/10.1088/1751-8121/aa669a).
+- Athreya (1972). [The Galton-Watson Process](https://doi.org/10.1007/978-3-642-65371-1_1).
+- Avni (2025). [Nonreciprocal Ising Model](https://doi.org/10.1103/physrevlett.134.117103).
+- Baczewski (2013). [Numerical integration of the extended variable generalized Langevin equation with a positive Prony representable memory kernel](https://doi.org/10.1063/1.4815917).
+- Bagrets (2003). [Full counting statistics of charge transfer in Coulomb blockade systems](https://doi.org/10.1103/physrevb.67.085316).
+- Barato (2015). [Thermodynamic Uncertainty Relation for Biomolecular Processes](https://doi.org/10.1103/physrevlett.114.158101).
+- Beaumont (2002). [Approximate Bayesian Computation in Population Genetics](https://doi.org/10.1093/genetics/162.4.2025).
+- Bechinger (2016). [Active Particles in Complex and Crowded Environments](https://doi.org/10.1103/revmodphys.88.045006).
+- Bennett (1976). [Efficient estimation of free energy differences from Monte Carlo data](https://doi.org/10.1016/0021-9991%2876%2990078-4).
+- Berg (1991). [Multicanonical algorithms for first order phase transitions](https://doi.org/10.1016/0370-2693%2891%2991256-u).
+- Bertini (2015). [Macroscopic fluctuation theory](https://doi.org/10.1103/revmodphys.87.593).
+- Beskos (2006). [Retrospective exact simulation of diffusion sample paths with applications](https://doi.org/10.3150/bj/1165269151).
+- Binder (1981). [Finite size scaling analysis of ising model block distribution functions](https://doi.org/10.1007/bf01293604).
+- Bird (1994). [Molecular Gas Dynamics And The Direct Simulation Of Gas Flows](https://doi.org/10.1093/oso/9780198561958.001.0001).
+- Bolhuis (2000). [Transition path sampling: throwing ropes over mountains in the dark](https://doi.org/10.1088/0953-8984/12/8a/316).
+- Bonassi (2015). [Sequential Monte Carlo with Adaptive Weights for Approximate Bayesian Computation](https://doi.org/10.1214/14-ba891).
+- Bortz (1975). [A new algorithm for Monte Carlo simulation of Ising spin systems](https://doi.org/10.1016/0021-9991%2875%2990060-1).
+- Brandes (2008). [Waiting times and noise in single particle transport](https://doi.org/10.1002/andp.20085200707).
+- Cates (2015). [Motility-Induced Phase Separation](https://doi.org/10.1146/annurev-conmatphys-031214-014710).
+- Ceriotti (2009). [Langevin Equation with Colored Noise for Constant-Temperature Molecular Dynamics Simulations](https://doi.org/10.1103/physrevlett.102.020601).
+- Chambers (1976). [A Method for Simulating Stable Random Variables](https://doi.org/10.1080/01621459.1976.10480344).
+- Chechkin (2017). [Brownian yet Non-Gaussian Diffusion: From Superstatistics to Subordination of Diffusing Diffusivities](https://doi.org/10.1103/physrevx.7.021002).
+- Chetrite (2014). [Nonequilibrium Markov Processes Conditioned on Large Deviations](https://doi.org/10.1007/s00023-014-0375-8).
+- Cook (1970). [Brownian motion in spinodal decomposition](https://doi.org/10.1016/0001-6160%2870%2990144-6).
+- Cox (1955). [Some Statistical Methods Connected with Series of Events](https://doi.org/10.1111/j.2517-6161.1955.tb00188.x).
+- Cox (1983). [Point Processes and Renewal Theory: A Brief Survey](https://doi.org/10.1007/978-3-642-82014-4_6).
+- Crooks (1999). [Entropy production fluctuation theorem and the nonequilibrium work relation for free energy differences](https://doi.org/10.1103/physreve.60.2721).
+- Cywiński (2008). [How to enhance dephasing time in superconducting qubits](https://doi.org/10.1103/physrevb.77.174509).
+- Cérou (2007). [Adaptive Multilevel Splitting for Rare Event Analysis](https://doi.org/10.1080/07362990601139628).
+- Davies (1987). [Tests for Hurst effect](https://doi.org/10.1093/biomet/74.1.95).
+- Davis (1984). [Piecewise-Deterministic Markov Processes: A General Class of Non-Diffusion Stochastic Models](https://doi.org/10.1111/j.2517-6161.1984.tb01308.x).
+- Dean (1996). [Langevin equation for the density of a system of interacting Langevin processes](https://doi.org/10.1088/0305-4470/29/24/001).
+- Del Moral (2006). [Sequential Monte Carlo Samplers](https://doi.org/10.1111/j.1467-9868.2006.00553.x).
+- Donev (2010). [On the accuracy of finite-volume schemes for fluctuating hydrodynamics](https://doi.org/10.2140/camcos.2010.5.149).
+- Duane (1987). [Hybrid Monte Carlo](https://doi.org/10.1016/0370-2693%2887%2991197-x).
+- E (2006). [Towards a Theory of Transition Paths](https://doi.org/10.1007/s10955-005-9003-9).
+- Earl (2005). [Parallel tempering: Theory, applications, and new perspectives](https://doi.org/10.1039/b509983h).
+- Edwards (1982). [The surface statistics of a granular aggregate](https://doi.org/10.1098/rspa.1982.0056).
+- Elowitz (2002). [Stochastic Gene Expression in a Single Cell](https://doi.org/10.1126/science.1070919).
+- Ermak (1978). [Brownian dynamics with hydrodynamic interactions](https://doi.org/10.1063/1.436761).
+- Evans (1993). [Random and cooperative sequential adsorption](https://doi.org/10.1103/revmodphys.65.1281).
+- Evans (2020). [Stochastic resetting and applications](https://doi.org/10.1088/1751-8121/ab7cfe).
+- Faradjian (2004). [Computing time scales from reaction coordinates by milestoning](https://doi.org/10.1063/1.1738640).
+- Flyvbjerg (1989). [Error estimates on averages of correlated data](https://doi.org/10.1063/1.457480).
+- Fodor (2016). [How Far from Equilibrium Is Active Matter?](https://doi.org/10.1103/physrevlett.117.038103).
+- Fox (1988). [Fast, accurate algorithm for numerical simulation of exponentially correlated colored noise](https://doi.org/10.1103/physreva.38.5938).
+- Fox (1994). [Emergent collective behavior in large numbers of globally coupled independently stochastic ion channels](https://doi.org/10.1103/physreve.49.3421).
+- Freidlin (2012). [Stability Under Random Perturbations](https://doi.org/10.1007/978-3-642-25847-3_10).
+- Friedman (1975). [The Cameron–Martin–Girsanov Theorem](https://doi.org/10.1016/b978-0-12-268201-8.50012-8).
+- Friedrich (2011). [Approaching complexity by stochastic methods: From biological systems to turbulence](https://doi.org/10.1016/j.physrep.2011.05.003).
+- Gammaitoni (1998). [Stochastic resonance](https://doi.org/10.1103/revmodphys.70.223).
+- Gelman (1992). [Inference from Iterative Simulation Using Multiple Sequences](https://doi.org/10.1214/ss/1177011136).
+- Geman (1984). [Stochastic Relaxation, Gibbs Distributions, and the Bayesian Restoration of Images](https://doi.org/10.1109/tpami.1984.4767596).
+- Gerstner (2002). [Spiking Neuron Models](https://doi.org/10.1017/cbo9780511815706).
+- Giardinà (2006). [Direct Evaluation of Large-Deviation Functions](https://doi.org/10.1103/physrevlett.96.120603).
+- Gibson (2000). [Efficient Exact Stochastic Simulation of Chemical Systems with Many Species and Many Channels](https://doi.org/10.1021/jp993732q).
+- Giles (2008). [Multilevel Monte Carlo Path Simulation](https://doi.org/10.1287/opre.1070.0496).
+- Gillespie (1977). [Exact stochastic simulation of coupled chemical reactions](https://doi.org/10.1021/j100540a008).
+- Gillespie (1996). [Exact numerical simulation of the Ornstein-Uhlenbeck process and its integral](https://doi.org/10.1103/physreve.54.2084).
+- Gillespie (2000). [The chemical Langevin equation](https://doi.org/10.1063/1.481811).
+- Gillespie (2001). [Approximate accelerated stochastic simulation of chemically reacting systems](https://doi.org/10.1063/1.1378322).
+- Glauber (1963). [Time-Dependent Statistics of the Ising Model](https://doi.org/10.1063/1.1703954).
+- Gordon (1993). [Novel approach to nonlinear/non-Gaussian Bayesian state estimation](https://doi.org/10.1049/ip-f-2.1993.0015).
+- Grima (2012). [A study of the accuracy of moment-closure approximations for stochastic chemical kinetics](https://doi.org/10.1063/1.3702848).
+- Groot (1997). [Dissipative particle dynamics: Bridging the gap between atomistic and mesoscopic simulation](https://doi.org/10.1063/1.474784).
+- Gross (1984). [The Randomization Technique as a Modeling Tool and Solution Procedure for Transient Markov Processes](https://doi.org/10.1287/opre.32.2.343).
+- Gu (2019). [When can quantum decoherence be mimicked by classical noise?](https://doi.org/10.1063/1.5099499).
+- Harada (2005). [Equality Connecting Energy Dissipation with a Violation of the Fluctuation-Response Relation](https://doi.org/10.1103/physrevlett.95.130602).
+- Harris (1974). [Contact Interactions on a Lattice](https://doi.org/10.1214/aop/1176996493).
+- Hastings (1970). [Monte Carlo sampling methods using Markov chains and their applications](https://doi.org/10.1093/biomet/57.1.97).
+- Hatano (2001). [Steady-State Thermodynamics of Langevin Systems](https://doi.org/10.1103/physrevlett.86.3463).
+- Hawkes (1971). [Spectra of some self-exciting and mutually exciting point processes](https://doi.org/10.1093/biomet/58.1.83).
+- Hellander (2012). [Coupled Mesoscopic and Microscopic Simulation of Stochastic Reaction-Diffusion Processes in Mixed Dimensions](https://doi.org/10.1137/110832148).
+- Higham (2001). [An Algorithmic Introduction to Numerical Simulation of Stochastic Differential Equations](https://doi.org/10.1137/s0036144500378302).
+- Higham (2021). [An Introduction to the Numerical Simulation of Stochastic Differential Equations](https://doi.org/10.1137/1.9781611976434).
+- Hohenberg (1977). [Theory of dynamic critical phenomena](https://doi.org/10.1103/revmodphys.49.435).
+- Huber (1996). [Weighted-ensemble Brownian dynamics simulations for protein association reactions](https://doi.org/10.1016/s0006-3495%2896%2979552-8).
+- Hummer (2001). [Free energy reconstruction from nonequilibrium single-molecule pulling experiments](https://doi.org/10.1073/pnas.071034098).
+- Hunter (2016). [Accurate calculations of Stationary Distributions and Mean First Passage Times in Markov Renewal Processes and Markov Chains](https://doi.org/10.1515/spma-2016-0015).
+- Hänggi (1990). [Reaction-rate theory: fifty years after Kramers](https://doi.org/10.1103/revmodphys.62.251).
+- Janssen (1976). [On a Lagrangean for classical field dynamics and renormalization group calculations of dynamical critical properties](https://doi.org/10.1007/bf01316547).
+- Jarzynski (1997). [Nonequilibrium Equality for Free Energy Differences](https://doi.org/10.1103/physrevlett.78.2690).
+- Jones (2012). [Adaptive Green-Kubo estimates of transport coefficients from molecular dynamics based on robust error analysis](https://doi.org/10.1063/1.3700344).
+- Jung (1987). [Dynamical systems: A unified colored-noise approximation](https://doi.org/10.1103/physreva.35.4464).
+- Jülicher (1997). [Modeling molecular motors](https://doi.org/10.1103/revmodphys.69.1269).
+- Kac (1974). [A stochastic model related to the telegrapher's equation](https://doi.org/10.1216/rmj-1974-4-3-497).
+- Kalman (1960). [A New Approach to Linear Filtering and Prediction Problems](https://doi.org/10.1115/1.3662552).
+- Kardar (1986). [Dynamic Scaling of Growing Interfaces](https://doi.org/10.1103/physrevlett.56.889).
+- Kawasaki (1966). [Diffusion Constants near the Critical Point for Time-Dependent Ising Models. III. Self-Diffusion Constant](https://doi.org/10.1103/physrev.150.285).
+- Kijima (1991). [Some results for quasi-stationary distributions of birth-death processes](https://doi.org/10.1017/s0021900200042364).
+- Kimura (1955). [Random Genetic Drift in Multi-Allelic Locus](https://doi.org/10.2307/2405476).
+- Kingman (1982). [The coalescent](https://doi.org/10.1016/0304-4149%2882%2990011-4).
+- Kirkpatrick (1983). [Optimization by Simulated Annealing](https://doi.org/10.1126/science.220.4598.671).
+- Kramers (1940). [Brownian motion in a field of force and the diffusion model of chemical reactions](https://doi.org/10.1016/s0031-8914%2840%2990098-2).
+- Kubo (1957). [Statistical-Mechanical Theory of Irreversible Processes. I. General Theory and Simple Applications to Magnetic and Conduction Problems](https://doi.org/10.1143/jpsj.12.570).
+- Kubo (1963). [Stochastic Liouville Equations](https://doi.org/10.1063/1.1703941).
+- Kubo (1969). [A Stochastic Theory of Line Shape](https://doi.org/10.1002/9780470143605.ch6).
+- Kumar (1992). [THE weighted histogram analysis method for free‐energy calculations on biomolecules. I. The method](https://doi.org/10.1002/jcc.540130812).
+- Kunsch (1989). [The Jackknife and the Bootstrap for General Stationary Observations](https://doi.org/10.1214/aos/1176347265).
+- L'Ecuyer (2009). [Importance Sampling in Rare Event Simulation](https://doi.org/10.1002/9780470745403.ch2).
+- Laio (2002). [Escaping free-energy minima](https://doi.org/10.1073/pnas.202427399).
+- Lau (2007). [State-dependent diffusion: Thermodynamic consistency and its path integral formulation](https://doi.org/10.1103/physreve.76.011123).
+- Leimkuhler (2012). [Rational Construction of Stochastic Numerical Methods for Molecular Sampling](https://doi.org/10.1093/amrx/abs010).
+- Lewis (1979). [Simulation of nonhomogeneous poisson processes by thinning](https://doi.org/10.1002/nav.3800260304).
+- Loos (2023). [Long-Range Order and Directional Defect Propagation in the Nonreciprocal XY Model with Vision Cone Interactions](https://doi.org/10.1103/physrevlett.130.198301).
+- Machlup (1954). [Noise in Semiconductors: Spectrum of a Two-Parameter Random Signal](https://doi.org/10.1063/1.1721637).
+- Mandelbrot (1968). [Fractional Brownian Motions, Fractional Noises and Applications](https://doi.org/10.1137/1010093).
+- Mannella (2025). [Numerical Integration of Stochastic Differential Equations: The Heun Algorithm Revisited and the Itô-Stratonovich Calculus](https://doi.org/10.3390/e27090910).
+- Martin (1973). [Statistical Dynamics of Classical Systems](https://doi.org/10.1103/physreva.8.423).
+- McKane (2005). [Predator-Prey Cycles from Resonant Amplification of Demographic Stochasticity](https://doi.org/10.1103/physrevlett.94.218102).
+- McKinney (2006). [Analysis of Single-Molecule FRET Trajectories Using Hidden Markov Modeling](https://doi.org/10.1529/biophysj.106.082487).
+- Merton (1976). [Option pricing when underlying stock returns are discontinuous](https://doi.org/10.1016/0304-405x%2876%2990022-2).
+- Metropolis (1953). [Equation of State Calculations by Fast Computing Machines](https://doi.org/10.1063/1.1699114).
+- Metzler (2000). [The random walk's guide to anomalous diffusion: a fractional dynamics approach](https://doi.org/10.1016/s0370-1573%2800%2900070-3).
+- Milstein (1995). [Numerical Integration of Stochastic Differential Equations](https://doi.org/10.1007/978-94-015-8455-5).
+- Montroll (1965). [Random Walks on Lattices. II](https://doi.org/10.1063/1.1704269).
+- Moran (1958). [Random processes in genetics](https://doi.org/10.1017/s0305004100033193).
+- Mori (1965). [Transport, Collective Motion, and Brownian Motion](https://doi.org/10.1143/ptp.33.423).
+- Moroni (2004). [Investigating rare events by transition interface sampling](https://doi.org/10.1016/j.physa.2004.04.033).
+- Munsky (2006). [The finite state projection algorithm for the solution of the chemical master equation](https://doi.org/10.1063/1.2145882).
+- Neal (2003). [Slice sampling](https://doi.org/10.1214/aos/1056562461).
+- Newman (2001). [Fast Monte Carlo algorithm for site or bond percolation](https://doi.org/10.1103/physreve.64.016706).
+- Norris (2016). [Qubit Noise Spectroscopy for Non-Gaussian Dephasing Environments](https://doi.org/10.1103/physrevlett.116.150503).
+- Owen (1997). [Monte Carlo Variance of Scrambled Net Quadrature](https://doi.org/10.1137/s0036142994277468).
+- Paladino (2014). [1/f noise: Implications for solid-state quantum information](https://doi.org/10.1103/revmodphys.86.361).
+- Peccoud (1995). [Markovian Modeling of Gene-Product Synthesis](https://doi.org/10.1006/tpbi.1995.1027).
+- Peng (1994). [Mosaic organization of DNA nucleotides](https://doi.org/10.1103/physreve.49.1685).
+- Prinz (2011). [Markov models of molecular kinetics: Generation and validation](https://doi.org/10.1063/1.3565032).
+- Propp (1996). [Exact sampling with coupled Markov chains and applications to statistical mechanics](https://doi.org/10.1002/%28sici%291098-2418%28199608/09%299:1/2%3C223::aid-rsa14%3E3.0.co;2-o).
+- Pyke (1961). [Markov Renewal Processes: Definitions and Preliminary Properties](https://doi.org/10.1214/aoms/1177704863).
+- Rabiner (1989). [A tutorial on hidden Markov models and selected applications in speech recognition](https://doi.org/10.1109/5.18626).
+- Redner (2001). [A Guide to First-Passage Processes](https://doi.org/10.1017/cbo9780511606014).
+- Redner (2019). [Reality-inspired voter models: A mini-review](https://doi.org/10.1016/j.crhy.2019.05.004).
+- Reimann (2002). [Brownian motors: noisy transport far from equilibrium](https://doi.org/10.1016/s0370-1573%2801%2900081-3).
+- Ridder (2007). [Minimum Cross-entropy Methods for Rare-event Simulation](https://doi.org/10.1177/0037549707087713).
+- Risken (1996). [Fokker-Planck Equation for Several Variables; Methods of Solution](https://doi.org/10.1007/978-3-642-61544-3_6).
+- Roberts (1998). [Optimal Scaling of Discrete Approximations to Langevin Diffusions](https://doi.org/10.1111/1467-9868.00123).
+- Rößler (2010). [Runge–Kutta Methods for the Strong Approximation of Solutions of Stochastic Differential Equations](https://doi.org/10.1137/09076636x).
+- Schadschneider (2011). [Asymmetric Simple Exclusion Process – Exact Results](https://doi.org/10.1016/b978-0-444-52853-7.00004-x).
+- Schnakenberg (1976). [Network theory of microscopic and macroscopic behavior of master equation systems](https://doi.org/10.1103/revmodphys.48.571).
+- Schnitzer (1993). [Theory of continuum random walks and application to chemotaxis](https://doi.org/10.1103/physreve.48.2553).
+- Schnoerr (2017). [Approximation and inference methods for stochastic biochemical kinetics—a tutorial review](https://doi.org/10.1088/1751-8121/aa54d9).
+- Schreiber (2000). [Measuring Information Transfer](https://doi.org/10.1103/physrevlett.85.461).
+- Schwarzl (2017). [Quantifying non-ergodicity of anomalous diffusion with higher order moments](https://doi.org/10.1038/s41598-017-03712-x).
+- Seifert (2012). [Stochastic thermodynamics, fluctuation theorems and molecular machines](https://doi.org/10.1088/0034-4885/75/12/126001).
+- Shirts (2008). [Statistically optimal analysis of samples from multiple equilibrium states](https://doi.org/10.1063/1.2978177).
+- Sinitsyn (2007). [The Berry phase and the pump flux in stochastic chemical kinetics](https://doi.org/10.1209/0295-5075/77/58001).
+- Stein (1965). [A Theoretical Analysis of Neuronal Variability](https://doi.org/10.1016/s0006-3495%2865%2986709-1).
+- Swendsen (1987). [Nonuniversal critical dynamics in Monte Carlo simulations](https://doi.org/10.1103/physrevlett.58.86).
+- Szańkowski (2017). [Environmental noise spectroscopy with qubits subjected to dynamical decoupling](https://doi.org/10.1088/1361-648x/aa7648).
+- Tailleur (2008). [Statistical Mechanics of Interacting Run-and-Tumble Bacteria](https://doi.org/10.1103/physrevlett.100.218103).
+- Toner (1995). [Long-Range Order in a Two-Dimensional Dynamical XY Model: How Birds Fly Together](https://doi.org/10.1103/physrevlett.75.4326).
+- Torrie (1977). [Nonphysical sampling distributions in Monte Carlo free-energy estimation: Umbrella sampling](https://doi.org/10.1016/0021-9991%2877%2990121-8).
+- Touchette (2009). [The large deviation approach to statistical mechanics](https://doi.org/10.1016/j.physrep.2009.05.002).
+- Täuber (2005). [Applications of field-theoretic renormalization group methods to reaction–diffusion problems](https://doi.org/10.1088/0305-4470/38/17/r01).
+- Uhlenbeck (1930). [On the Theory of the Brownian Motion](https://doi.org/10.1103/physrev.36.823).
+- Vacchini (2024). [Weak-Coupling Master Equation](https://doi.org/10.1007/978-3-031-58218-9_6).
+- Van Kampen (2007). [THE EXPANSION OF THE MASTER EQUATION](https://doi.org/10.1016/b978-044452965-7/50013-1).
+- Vestergaard (2015). [Temporal Gillespie Algorithm: Fast Simulation of Contagion Processes on Time-Varying Networks](https://doi.org/10.1371/journal.pcbi.1004579).
+- Vicsek (1995). [Novel Type of Phase Transition in a System of Self-Driven Particles](https://doi.org/10.1103/physrevlett.75.1226).
+- Voter (1997). [Hyperdynamics: Accelerated Molecular Dynamics of Infrequent Events](https://doi.org/10.1103/physrevlett.78.3908).
+- Voter (1998). [Parallel replica method for dynamics of infrequent events](https://doi.org/10.1103/physrevb.57.r13985).
+- Wang (2001). [Efficient, Multiple-Range Random Walk Algorithm to Calculate the Density of States](https://doi.org/10.1103/physrevlett.86.2050).
+- Weber (1988). [Monte Carlo determination of the critical temperature for the two-dimensional XY model](https://doi.org/10.1103/physrevb.37.5986).
+- Welch (1967). [The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms](https://doi.org/10.1109/tau.1967.1161901).
+- Wiener (1930). [Generalized harmonic analysis](https://doi.org/10.1007/bf02546511).
+- Wolff (1989). [Collective Monte Carlo Updating for Spin Systems](https://doi.org/10.1103/physrevlett.62.361).
+- Wood (1994). [Simulation of Stationary Gaussian Processes in \[0,1\]^d](https://doi.org/10.2307/1390903).
+- Zaburdaev (2015). [Lévy walks](https://doi.org/10.1103/revmodphys.87.483).
+- Zwanzig (1973). [Nonlinear generalized Langevin equations](https://doi.org/10.1007/bf01008729).

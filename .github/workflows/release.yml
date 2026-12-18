@@ -1,0 +1,58 @@
+name: Publish to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Exact version without v. Select its matching Git tag as the workflow ref."
+        required: true
+        type: string
+      publish:
+        description: "Upload to PyPI after verification"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: statphys-release
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: >-
+      github.event.repository.private == false && github.repository == 'YuboShi666/statphys' &&
+      github.ref_type == 'tag' && github.ref_name == format('v{0}', inputs.version)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - run: python tools/check_source.py
+        env:
+          PUBLISH_VERSION: ${{ inputs.version }}
+
+  build:
+    needs: validate
+    uses: ./.github/workflows/wheels.yml
+    with:
+      version: ${{ inputs.version }}
+
+  publish:
+    if: inputs.publish && github.event.repository.private == false
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: verified-distributions
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1

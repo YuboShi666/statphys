@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: >-
+  If StatPhys contributed to your research, please cite this software and
+  record the exact version and commit or build identifier used.
+type: software
+repository-code: https://github.com/YuboShi666/statphys
+title: StatPhys
+authors:
+  - family-names: Shi
+    given-names: Yubo
+version: "0.1.1"
+license: MIT
+abstract: >-
+  StatPhys is a Python and C++ toolkit for high-dimensional classical
+  stochastic dynamics and statistical physics. It provides composable
+  integrators, interacting systems, stochastic processes and online
+  measurements.
+keywords:
+  - statistical physics
+  - stochastic processes
+  - Langevin dynamics
+  - Monte Carlo
+  - nonequilibrium physics

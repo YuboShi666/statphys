@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "pybind11>=2.12"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "statphys"
+version = "0.1.1"
+description = "High-dimensional stochastic dynamics and statistical physics with Python and C++"
+authors = [{name = "Yubo Shi"}]
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "scipy>=1.10"]
+readme = "docs/pypi.md"
+keywords = ["statistical physics", "stochastic processes", "Langevin", "Monte Carlo", "active matter"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+[project.urls]
+Source = "https://github.com/YuboShi666/statphys"
+Documentation = "https://github.com/YuboShi666/statphys/tree/v0.1.1/docs"
+Changelog = "https://github.com/YuboShi666/statphys/blob/main/CHANGELOG.md"
+Issues = "https://github.com/YuboShi666/statphys/issues"
+
+[project.optional-dependencies]
+jit = ["numba>=0.61.2"]
+plot = ["matplotlib>=3.6"]
+data = ["networkx>=3", "h5py>=3.8"]
+inference = ["emcee>=3.1", "pymbar>=4"]
+mpi = ["mpi4py>=3.1"]
+fftw = ["pyfftw>=0.13"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+namespaces = false
+where = ["src"]
+
+[tool.cibuildwheel]
+build = "cp31{0,1,2,3,4}-{manylinux_x86_64,manylinux_aarch64,macosx_x86_64,macosx_arm64,win_amd64}"
+test-command = [
+    'python "{project}/tools/check_install.py"',
+    'python -m unittest discover -s "{project}/tests"',
+]
